@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Design canvas tokens — "Instagram Marketing Agent — Dashboard" (Ant-style light UI) */
+@theme {
+  --color-page: #f5f5f5;
+  --color-card: #ffffff;
+  --color-line: #f0f0f0;
+  --color-line-strong: #d9d9d9;
+  --color-ink: rgba(0, 0, 0, 0.88);
+  --color-muted: #595959;
+  --color-faint: #8c8c8c;
+  --color-primary: #1677ff;
+  --color-primary-hover: #4096ff;
+  --color-primary-soft: #e6f4ff;
+  --color-success: #52c41a;
+  --color-warning: #faad14;
+  --color-danger: #ff4d4f;
+  --color-danger-text: #cf1322;
+  --radius-card: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5714;
+}
+
+@layer base {
+  a {
+    color: var(--color-primary);
+  }
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+/* status tones used by board columns, tags and badges (tone → border / bg / text) */
+.tone-gray { --tb: #d9d9d9; --tbg: #fafafa; --tc: rgba(0, 0, 0, 0.88); }
+.tone-red { --tb: #ffccc7; --tbg: #fff2f0; --tc: #cf1322; }
+.tone-orange { --tb: #ffd591; --tbg: #fff7e6; --tc: #d46b08; }
+.tone-cyan { --tb: #87e8de; --tbg: #e6fffb; --tc: #08979c; }
+.tone-blue { --tb: #91caff; --tbg: #e6f4ff; --tc: #0958d9; }
+.tone-purple { --tb: #d3adf7; --tbg: #f9f0ff; --tc: #531dab; }
+.tone-geek { --tb: #adc6ff; --tbg: #f0f5ff; --tc: #1d39c4; }
+.tone-green { --tb: #b7eb8f; --tbg: #f6ffed; --tc: #389e0d; }
+.tone-pink { --tb: #ffadd2; --tbg: #fff0f6; --tc: #c41d7f; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--tb, #d9d9d9);
+  background: var(--tbg, #fafafa);
+  color: var(--tc, rgba(0, 0, 0, 0.88));
+  white-space: nowrap;
+}
+
+.field {
+  @apply flex flex-col gap-1.5 text-sm;
+}
+.field > span:first-child {
+  @apply font-medium;
+}
+.hint {
+  @apply text-xs text-muted;
+}

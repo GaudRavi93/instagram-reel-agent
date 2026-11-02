@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  Theme: Neon Night — slot-based HyperFrames template (D1).
+  Near-black ground with a subtle grid; headline text in a bright gradient with a soft outer glow;
+  numbers and keywords pulse once on entry; fast whip transitions with a light sweep every scene
+  change; captions in a rounded high-contrast pill. Energetic, for tech and product topics.
+-->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "NeonDisplay"; font-weight: 700 900; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Arial Black"), local("Arial Bold"), local("Liberation Sans Bold"); }
+      @font-face { font-family: "NeonBody"; font-weight: 400 700; src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("Liberation Sans"); }
+      :root {
+        --ground: {{GROUND}};
+        --ink: {{INK}};
+        --primary: {{PRIMARY}};
+        --accent: {{ACCENT}};
+        --font-display: "NeonDisplay", sans-serif;
+        --font-body: "NeonBody", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-display); color: var(--ink); background: var(--ground); }
+      #root::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 72px 72px; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+      .scene { display: flex; flex-direction: column; justify-content: center; padding: 0 90px; overflow: hidden; }
+      .scene .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35) saturate(1.3) contrast(1.1); }
+      .scene .bg + .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.1), rgba(0,0,0,.7)); }
+      .scene .index { position: relative; font-family: var(--font-body); font-size: 30px; letter-spacing: .36em; text-transform: uppercase; color: var(--accent); margin-bottom: 36px; text-shadow: 0 0 18px var(--accent); }
+      .scene .headline { position: relative; font-size: 120px; line-height: 1.02; font-weight: 900; letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
+      /* gradient + glow per word: background-clip:text does not paint through inline-block children */
+      .scene .headline .word { display: inline-block; will-change: transform, opacity; padding: 0 .02em;
+        background: linear-gradient(100deg, var(--ink) 0%, var(--primary) 70%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px color-mix(in srgb, var(--primary) 60%, transparent)); }
+      .scene .headline .em { background: none; color: var(--accent); -webkit-text-fill-color: var(--accent); filter: drop-shadow(0 0 26px var(--accent)); }
+      .scene.hook .headline { font-size: 136px; }
+      .scene .bar { position: relative; width: 220px; height: 6px; margin-top: 52px; background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 0 24px var(--primary); transform-origin: left center; border-radius: 3px; }
+      .scene .sweep { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; transform: translateX(-100%); background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); pointer-events: none; }
+
+      .broll { overflow: hidden; background: #000; }
+      .broll img, .broll video { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.2); }
+
+      .cap { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 300px; pointer-events: none; }
+      .cap span { display: inline-block; font-family: var(--font-body); font-weight: 700; font-size: 54px; line-height: 1.15; padding: 16px 34px; border-radius: 999px; background: rgba(255,255,255,.96); color: #0a0a12; max-width: 900px; text-align: center; box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 40%, transparent); }
+
+      .logo { position: absolute; right: 72px; bottom: 96px; display: flex; align-items: center; gap: 16px; font-family: var(--font-body); font-size: 28px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); opacity: .9; }
+      .logo img { height: 60px; width: auto; }
+      .logo .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="reel" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920" data-fps="30">
+      {{SLOTS}}
+
+      {{CAPTIONS}}
+
+      <div class="logo">{{LOGO}}<span>{{BRAND_NAME}}</span></div>
+
+      {{AUDIO}}
+    </div>
+
+    <script>
+      const SCENES = {{SCENES_JSON}};
+      const CAPTIONS = {{CAPTIONS_JSON}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Whip-in from the right, light sweep across, words snap in with a single pulse on the emphasis word.
+      for (const s of SCENES) {
+        const scene = `.scene[data-scene="${s.index}"]`;
+        const el = document.querySelector(scene);
+        if (el && !el.querySelector(".sweep")) { const sw = document.createElement("div"); sw.className = "sweep"; el.appendChild(sw); }
+        tl.fromTo(scene, { xPercent: 12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, s.start);
+        tl.fromTo(`${scene} .sweep`, { xPercent: -100 }, { xPercent: 300, duration: 0.7, ease: "power2.inOut" }, s.start + 0.05);
+        tl.fromTo(`${scene} .index`, { opacity: 0, scaleX: 1.25, transformOrigin: "left center" }, { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" }, s.start + 0.1);
+        tl.fromTo(`${scene} .headline .word`, { y: 40, opacity: 0, skewX: -8 }, { y: 0, opacity: 1, skewX: 0, duration: 0.38, ease: "power4.out", stagger: 0.045 }, s.start + 0.1);
+        tl.fromTo(`${scene} .headline .em`, { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, s.start + 0.55);
+        tl.fromTo(`${scene} .bar`, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power4.out" }, s.start + 0.35);
+        if (s.hasBg) tl.fromTo(`${scene} .bg`, { scale: 1.1 }, { scale: 1.0, duration: s.duration, ease: "none" }, s.start);
+      }
+      document.querySelectorAll(".broll img, .broll video").forEach((el) => {
+        const start = Number(el.parentElement.dataset.start);
+        const dur = Number(el.parentElement.dataset.duration);
+        tl.fromTo(el.parentElement, { xPercent: 12, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.25, ease: "power4.out" }, start);
+        tl.fromTo(el, { scale: 1.0 }, { scale: 1.08, duration: dur, ease: "none" }, start);
+      });
+      for (const c of CAPTIONS) {
+        tl.fromTo(`.cap[data-cap="${c.id}"] span`, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.5)" }, c.start);
+      }
+      tl.fromTo(".logo", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, 0.2);
+
+      window.__timelines["reel"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

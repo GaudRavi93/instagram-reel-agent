@@ -1,0 +1,29 @@
+{
+  "project": {
+    "slug": "demo-brand",
+    "name": "Demo Brand",
+    "primary": "#FF4D1F",
+    "accent": "#FFD23F",
+    "banned_words": ["guaranteed", "cheap"]
+  },
+  "topic": {
+    "id": "skeleton-0001",
+    "title": "Why most small-business websites lose clients in 3 seconds",
+    "media_usage": "auto",
+    "media": []
+  },
+  "script": {
+    "title": "Your website has 3 seconds",
+    "hook": "Your website has *three* seconds",
+    "scenes": [
+      { "on_screen": "Three seconds. That's it.", "narration": "A visitor decides in about three seconds whether your business looks worth their time.", "seconds": 6, "style": "stat" },
+      { "on_screen": "Slow pages *lose* people", "narration": "If the page is still loading, or the first screen is cluttered, most of them leave before reading a word.", "seconds": 7 },
+      { "on_screen": "Say *what* you do, fast", "narration": "The fix is simple. One clear line at the top that says what you do and who it is for.", "seconds": 7 },
+      { "on_screen": "One button. One action.", "narration": "Then one obvious button. Book a call, get a quote, see the work. Not five.", "seconds": 6, "style": "tip" },
+      { "on_screen": "Want a *free* 3-second check?", "narration": "Want to know how your site does in those three seconds? Link in bio for a free check.", "seconds": 6, "style": "cta" }
+    ],
+    "caption": "Most visitors decide in 3 seconds. Here's how to make them stay. Free 3-second website check — link in bio.",
+    "hashtags": ["webdesign", "smallbusiness", "marketingtips", "websitetips", "entrepreneur"],
+    "cta": "Free 3-second website check — link in bio"
+  }
+}

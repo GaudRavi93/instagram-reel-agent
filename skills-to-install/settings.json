@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run ima:*)",
+      "Bash(npm run ima --silent:*)",
+      "Bash(npm run doctor:*)",
+      "Bash(npm test:*)",
+      "Bash(npx hyperframes:*)",
+      "Bash(ffprobe:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(mkdir:*)",
+      "Bash(open:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ],
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}

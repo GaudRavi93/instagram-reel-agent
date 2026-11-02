@@ -1,0 +1,14 @@
+.archify/
+.env
+.env.local
+node_modules/
+/projects/
+/data/
+/logs/
+.next/
+/renders/
+*.mp4
+!docs/**/*.mp4
+.DS_Store
+.claude
+_sync.tgz
